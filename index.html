@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio · Ejemplo HTML, CSS y JS</title>
+  <meta name="description" content="Página de ejemplo con HTML, CSS y JavaScript lista para publicar en GitHub Pages." />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="site-header">
+    <a class="brand" href="#inicio">
+      <span class="brand__mark" aria-hidden="true">&lt;/&gt;</span>
+      Laboratorio
+    </a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+      <span class="theme-toggle__label">Modo oscuro</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <p class="eyebrow">Página de ejemplo</p>
+      <h1 class="hero__title">
+        Tres tecnologías,<br />
+        <span class="hero__accent">una sola página.</span>
+      </h1>
+      <p class="hero__lead">
+        El <strong>HTML</strong> da la estructura, el <strong>CSS</strong> el estilo
+        y el <strong>JavaScript</strong> el movimiento. Toca, arrastra y escribe en los
+        bloques de abajo para verlos trabajar juntos en tiempo real.
+      </p>
+      <div class="hero__stack" aria-hidden="true">
+        <span class="chip chip--html">HTML</span>
+        <span class="chip chip--css">CSS</span>
+        <span class="chip chip--js">JavaScript</span>
+      </div>
+    </section>
+
+    <!-- Demos interactivas -->
+    <section class="demos" id="demos">
+      <!-- Demo 1: Contador -->
+      <article class="card">
+        <p class="card__tag">Eventos · DOM</p>
+        <h2 class="card__title">Contador</h2>
+        <p class="card__desc">Un clic dispara una función que actualiza el número en pantalla.</p>
+        <div class="counter">
+          <button class="btn btn--round" id="decrement" type="button" aria-label="Restar uno">−</button>
+          <output class="counter__value" id="counterValue" aria-live="polite">0</output>
+          <button class="btn btn--round" id="increment" type="button" aria-label="Sumar uno">+</button>
+        </div>
+        <button class="btn btn--ghost" id="resetCounter" type="button">Reiniciar</button>
+      </article>
+
+      <!-- Demo 2: Mezclador de color (la estrella) -->
+      <article class="card card--feature">
+        <p class="card__tag">JS cambia el CSS</p>
+        <h2 class="card__title">Mezclador de color</h2>
+        <p class="card__desc">
+          Los deslizadores escriben una variable CSS. Mira cómo el acento de
+          <em>toda la página</em> cambia mientras los mueves.
+        </p>
+
+        <div class="mixer">
+          <label class="mixer__row">
+            <span class="mixer__name">Matiz</span>
+            <input type="range" id="hue" min="0" max="360" value="248" />
+          </label>
+          <label class="mixer__row">
+            <span class="mixer__name">Saturación</span>
+            <input type="range" id="sat" min="0" max="100" value="78" />
+          </label>
+          <label class="mixer__row">
+            <span class="mixer__name">Luminosidad</span>
+            <input type="range" id="light" min="20" max="70" value="58" />
+          </label>
+        </div>
+
+        <div class="swatch">
+          <span class="swatch__box" id="swatchBox" aria-hidden="true"></span>
+          <code class="swatch__code" id="swatchCode">hsl(248 78% 58%)</code>
+        </div>
+      </article>
+
+      <!-- Demo 3: Saludo dinámico -->
+      <article class="card">
+        <p class="card__tag">Entrada del usuario</p>
+        <h2 class="card__title">Saludo en vivo</h2>
+        <p class="card__desc">Lo que escribes aparece al instante en el mensaje de abajo.</p>
+        <input class="text-input" id="nameInput" type="text" placeholder="Escribe tu nombre…" maxlength="24" autocomplete="off" />
+        <p class="greeting" id="greeting">¡Hola, mundo! 👋</p>
+      </article>
+
+      <!-- Demo 4: Reloj -->
+      <article class="card">
+        <p class="card__tag">Tiempo · setInterval</p>
+        <h2 class="card__title">Reloj</h2>
+        <p class="card__desc">JavaScript actualiza la hora cada segundo, sin recargar la página.</p>
+        <time class="clock" id="clock">--:--:--</time>
+        <p class="clock__date" id="clockDate"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Hecho como ejemplo de <strong>HTML + CSS + JavaScript</strong> ·
+      Listo para <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+    </p>
+    <p class="site-footer__year" id="footerYear"></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
